@@ -200,15 +200,15 @@ An intermittent Remote Desktop sign-in permission error occurred during the firs
 
 #### Employee Transferred to IT OU
 
-![Employee OU Transfer](screenshots/ad-employee-transfer-ou.webp)
+![Employee OU Transfer](screenshots/ad-employee-transfer-ou.png)
 
 #### Updated IT Security Group Membership
 
-![IT Security Group](screenshots/ad-employee-transfer-it-group.webp)
+![IT Security Group](screenshots/ad-employee-transfer-it-group.png)
 
 #### Final Employee Group Memberships
 
-![Membership Verification](screenshots/ad-employee-transfer-membership-verified.webp)
+![Membership Verification](screenshots/ad-employee-transfer-membership-verified.png)
 
 #### Workstation Identity and Security Token
 
