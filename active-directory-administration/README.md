@@ -141,6 +141,96 @@ Verification of Sarah Wilson's membership in GG_IT and Domain Users.
 
 This documentation represents the initial departmental configuration before subsequent employee transfer and access management exercises.
 
+## 9. Employee Department Transfer
+
+**IT Support Ticket:** #001  
+**Date:** 28 November 2026  
+**Status:** Resolved  
+**Training Method:** Independent task execution with minimal guidance
+
+### Scenario
+
+A simulated Human Resources request required the transfer of an existing employee from the Sales department to the IT department.
+
+The employee's existing account and password had to be preserved while updating departmental security group memberships.
+
+### Administrative Changes
+
+| Configuration | Before | After |
+|---|---|---|
+| Employee | James JM. Miller | James JM. Miller |
+| Username | james.miller | Unchanged |
+| Organizational Unit | Sales | IT |
+| GG_Sales Membership | Assigned | Removed |
+| GG_IT Membership | Not assigned | Assigned |
+| Domain Users | Assigned | Unchanged |
+| Password | Existing password | Unchanged |
+
+### Implementation
+
+The following administrative tasks were performed independently using Active Directory Users and Computers:
+
+1. Moved the existing employee account to the IT OU.
+2. Inspected existing security group memberships.
+3. Removed membership from GG_Sales.
+4. Added membership to GG_IT.
+5. Verified the final account configuration.
+6. Tested workstation authentication.
+7. Verified the active security token.
+
+### Workstation Verification
+
+The following commands were executed on PC-01:
+
+```cmd
+whoami
+whoami /groups
+```
+
+The results confirmed:
+
+- Successful authentication as lab\james.miller.
+- Active membership in LAB\GG_IT.
+- Absence of LAB\GG_Sales from the displayed security token.
+- Successful interactive console logon.
+
+An intermittent Remote Desktop sign-in permission error occurred during the first login attempt. The subsequent login succeeded without modifying permissions. The underlying cause remains unconfirmed.
+
+### Visual Evidence
+
+#### Employee Transferred to IT OU
+
+![Employee OU Transfer](screenshots/ad-employee-transfer-ou.webp)
+
+#### Updated IT Security Group Membership
+
+![IT Security Group](screenshots/ad-employee-transfer-it-group.webp)
+
+#### Final Employee Group Memberships
+
+![Membership Verification](screenshots/ad-employee-transfer-membership-verified.webp)
+
+#### Workstation Identity and Security Token
+
+![Security Token Verification](screenshots/ad-employee-transfer-security-token.png)
+
+### Outcome
+
+The employee was successfully transferred to the IT department without recreating the account, resetting the password or granting unnecessary administrative privileges.
+
+The updated departmental group membership was verified on both the domain controller and the client workstation.
+
+### Lessons Learned
+
+- Moving a user between OUs does not automatically update security group memberships.
+- Departmental access requirements must be reviewed during employee transfers.
+- Administrative changes should be verified from both the server and client perspective.
+- Successful configuration alone does not replace end-user verification.
+
+This exercise was completed with minimal guidance, with the administrative modifications performed independently.
+
+---
+
 ## Related Case Study
 
 [Active Directory Authentication Troubleshooting — Forced Password-Change Loop](../troubleshooting/password-change-loop/README.md)
