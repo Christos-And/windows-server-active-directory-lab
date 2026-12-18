@@ -5,7 +5,7 @@
 **Domain:** lab.test  
 **Domain Controller:** SERVER-01  
 **Project Type:** Guided Hands-on Administration  
-**Last Updated:** 28 November 2026
+**Last Updated:** 18 December 2026.
 
 ## 1. Project Overview
 
@@ -228,6 +228,27 @@ The updated departmental group membership was verified on both the domain contro
 - Successful configuration alone does not replace end-user verification.
 
 This exercise was completed with minimal guidance, with the administrative modifications performed independently.
+
+---
+
+## Employee Offboarding and Remote Session Management
+
+Simulated an employee offboarding scenario in Active Directory, including account disabling, remote session termination and verification of restricted workstation access.
+
+### Tasks Completed
+
+- Disabled and re-enabled an Active Directory user account.
+- Configured WinRM through Group Policy.
+- Restricted remote management firewall access to SERVER-01.
+- Troubleshot RPC, network connectivity and Kerberos authentication.
+- Identified and terminated active user sessions remotely.
+- Investigated cached domain credentials.
+- Configured and verified a workstation logon security policy.
+
+### Documentation
+
+- [Full Exercise and Troubleshooting Evidence](employee-offboarding/31-employee-account-offboarding.md)
+- [PowerShell Command Reference](employee-offboarding/31-powershell-reference.md)
 
 ---
 
